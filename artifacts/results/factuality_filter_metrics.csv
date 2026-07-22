@@ -1,0 +1,3 @@
+result_id,metric,value_pct,source_status
+minicheck_filter,base_reward_positive,32.10,legacy_figure_only_unverified
+minicheck_filter,final_reward_after_filter,8.85,legacy_figure_only_unverified

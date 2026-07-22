@@ -1,0 +1,26 @@
+# One typed SkyRL CLI override per line.
+
+trainer.epochs=1
+trainer.eval_before_train=true
+trainer.eval_interval=5
+trainer.ckpt_interval=0
+trainer.hf_save_interval=-1
+trainer.logger=console
+
+trainer.train_batch_size=4
+trainer.policy_mini_batch_size=2
+trainer.micro_forward_batch_size_per_gpu=1
+trainer.micro_train_batch_size_per_gpu=1
+trainer.update_epochs_per_batch=1
+
+trainer.policy.optimizer_config.lr=1e-6
+
+generator.sampling_params.max_generate_length=512
+generator.n_samples_per_prompt=2
+generator.inference_engine.num_engines=1
+generator.inference_engine.tensor_parallel_size=1
+generator.inference_engine.gpu_memory_utilization=0.5
+generator.batched=false
+
+# Rewrite prompt
+environment.skyrl_gym.rewrite.advisor_prompt_template=unconstrained_news

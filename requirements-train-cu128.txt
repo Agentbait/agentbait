@@ -1,0 +1,26 @@
+# Compatibility note for the release-pinned SkyRL GPU environment.
+#
+# This file intentionally contains no installable requirements.  A second,
+# hand-maintained CUDA pseudo-lock drifted from the supported SkyRL revision
+# (Ray, Torch, Transformers, vLLM, router, and skyrl-gym all disagreed).
+#
+# The only authoritative GPU dependency specification is the SkyRL checkout at:
+#   4033b9703b06c58067f2ea1d3d2b0ca73c4d227d
+#
+# On Linux with CUDA, create its environment from that checkout:
+#   git -C /path/to/SkyRL checkout --detach 4033b9703b06c58067f2ea1d3d2b0ca73c4d227d
+#   cd /path/to/SkyRL
+#   uv sync --frozen --extra fsdp --python 3.12
+#
+# That lock resolves the revision's core constraints, including:
+#   ray==2.56.0
+#   torch==2.11.0
+#   transformers>=5.6.1,<=5.8.0
+#   peft==0.18.1
+#   vllm==0.23.0
+#   flash-attn==2.8.3
+#   flashinfer-*=0.6.12
+#
+# Then install this project into the same interpreter as documented in
+# docs/setup_skyrl.md.  Do not run `pip install -r` expecting this note to
+# recreate the upstream uv lock.

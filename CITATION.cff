@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "Advisor Models"
+type: software
+authors:
+  - family-names: "Jin"
+    given-names: "Chris"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/chrischrischristianyijin/advisor-models-clean"

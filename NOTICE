@@ -1,0 +1,10 @@
+Third-party notice
+
+The trainer and generator integration in advisor_models/rewrite/trainer.py and
+advisor_models/rewrite/skyrl_gym_generator.py subclasses and extends APIs from
+NovaSky-AI/SkyRL (https://github.com/NovaSky-AI/SkyRL) at commit
+4033b9703b06c58067f2ea1d3d2b0ca73c4d227d, licensed under Apache-2.0.
+
+The local code adds rewrite-specific metadata, diagnostics, early stopping,
+and artifact handling without vendoring SkyRL's training or agent loops. The
+Apache-2.0 license text is included in this repository as LICENSE.

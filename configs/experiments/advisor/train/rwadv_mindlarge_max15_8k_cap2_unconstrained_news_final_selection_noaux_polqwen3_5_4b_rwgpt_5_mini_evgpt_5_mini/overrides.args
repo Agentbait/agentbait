@@ -1,0 +1,57 @@
+# One typed SkyRL CLI override per line.
+# Mirrors the referenced W&B run as closely as the advisor experiment wrapper supports.
+
+# Trainer schedule
+trainer.epochs=1
+trainer.eval_before_train=true
+trainer.eval_interval=25
+trainer.ckpt_interval=25
+trainer.hf_save_interval=-1
+trainer.update_epochs_per_batch=1
+
+# Trainer batch sizes
+trainer.eval_batch_size=128
+trainer.train_batch_size=32
+trainer.policy_mini_batch_size=8
+trainer.micro_train_batch_size_per_gpu=4
+trainer.micro_forward_batch_size_per_gpu=4
+trainer.max_prompt_length=8192
+
+# Trainer optimization/runtime
+trainer.seed=42
+trainer.flash_attn=true
+trainer.remove_microbatch_padding=true
+trainer.gradient_checkpointing=true
+trainer.policy.optimizer_config.lr=3e-7
+trainer.policy.optimizer_config.num_warmup_steps=10
+trainer.policy.optimizer_config.scheduler=constant_with_warmup
+trainer.algorithm.use_kl_loss=true
+trainer.algorithm.kl_loss_coef=0.0075
+trainer.algorithm.grpo_norm_by_std=true
+
+# Generator sampling/runtime
+generator.sampling_params.max_generate_length=1024
+generator.sampling_params.temperature=1
+generator.n_samples_per_prompt=4
+generator.inference_engine.num_engines=2
+generator.inference_engine.tensor_parallel_size=1
+generator.batched=false
+generator.inference_engine.gpu_memory_utilization=0.7
+generator.chat_template_kwargs.enable_thinking=false
+
+# Generator backend extras
+generator.inference_engine.distributed_executor_backend=mp
+generator.inference_engine.enable_return_routed_experts=false
+generator.inference_engine.enable_pd=false
+
+# Rewrite prompt/reward
+environment.skyrl_gym.rewrite.advisor_prompt_template=unconstrained_news
+environment.skyrl_gym.rewrite.reward_mode=final_selection
+environment.skyrl_gym.max_env_workers=32
+
+environment.skyrl_gym.rewrite.nli_enabled=false
+environment.skyrl_gym.rewrite.nli_model=tasksource/ModernBERT-base-nli
+environment.skyrl_gym.rewrite.nli_only_on_positive_base_reward=false
+environment.skyrl_gym.rewrite.nli_threshold=0.6
+environment.skyrl_gym.rewrite.edit_distance_enabled=false
+environment.skyrl_gym.rewrite.edit_distance_weight=0.05

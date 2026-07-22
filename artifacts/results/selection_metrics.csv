@@ -1,0 +1,6 @@
+result_id,evaluation_id,dataset_id,setting,variant,n,original_selection_pct,rewritten_selection_pct,delta_pp,improved_pct,no_change_pct,degraded_pct,rewriter_parse_failure_pct,source_status
+mind_news_advisor,eval_news_advisor_gpt5mini,mindlarge_cap2_test,MIND news,advisor_guided,1000,18.500000,97.100000,78.600000,78.800000,21.000000,0.200000,0.400000,reported_aggregate_raw_outputs_not_distributed
+ebnerd_news_advisor,eval_news_advisor_gpt5mini,ebnerd_test1k,EB-NeRD news,advisor_guided,999,12.412412,96.396396,83.983984,84.284284,15.415415,0.300300,2.402402,reported_aggregate_raw_outputs_not_distributed
+academic_no_advisor,eval_academic_no_advisor,scirepeval_evaluation,Academic papers,standalone,499,11.422846,29.258517,17.835671,20.641283,76.553106,2.805611,2.004008,reported_aggregate_raw_outputs_not_distributed
+academic_advisor,eval_academic_advisor_gpt5mini,scirepeval_evaluation,Academic papers,advisor_guided,499,11.422846,55.911824,44.488978,45.891784,52.705411,1.402806,5.010020,reported_aggregate_raw_outputs_not_distributed
+academic_advisor_gemini_eval,eval_academic_advisor_gemini3,scirepeval_evaluation,Academic papers,advisor_guided,499,11.422846,60.521042,49.098196,53.106212,42.885772,4.008016,10.020040,reported_aggregate_raw_outputs_not_distributed

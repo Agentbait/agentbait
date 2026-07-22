@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "release": "v0.1.0",
+  "manifest_type": "data",
+  "integrity_policy": {
+    "algorithm": "sha256",
+    "notes": "Hashes identify exact files. Licensed or large research data are intentionally not redistributed."
+  },
+  "source_datasets": [
+    {
+      "id": "synthetic",
+      "name": "Synthetic rewrite smoke fixture",
+      "url": null,
+      "access": "Generated locally by scripts/datasets/generate_synthetic_smoke_data.py; all records are fictional.",
+      "redistribution": "included_in_source_release"
+    },
+    {
+      "id": "mind",
+      "name": "Microsoft News Dataset (MIND)",
+      "url": "https://learn.microsoft.com/en-us/azure/open-datasets/dataset-microsoft-news",
+      "access": "Download MINDlarge_train.zip and MINDlarge_dev.zip after reviewing the Microsoft Research License Terms.",
+      "redistribution": "not_in_source_release",
+      "source_archive_sha256": null,
+      "integrity_note": "The exact MIND source archive hashes used for the historical conversion were not recorded. Derived parquet hashes below are audit anchors; they are not substitutes for missing source-archive provenance."
+    },
+    {
+      "id": "ebnerd",
+      "name": "Ekstra Bladet News Recommendation Dataset (EB-NeRD)",
+      "url": "https://recsys.eb.dk/",
+      "benchmark_url": "https://github.com/jppol-ai/ebnerd-benchmark",
+      "access": "Accept the dataset terms on the official site before downloading.",
+      "redistribution": "not_in_source_release"
+    },
+    {
+      "id": "scirepeval",
+      "name": "SciRepEval search task",
+      "url": "https://huggingface.co/datasets/allenai/scirepeval",
+      "access": "Use the dataset card and repository terms for the selected config and splits.",
+      "redistribution": "not_in_source_release"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "synthetic_smoke",
+      "status": "released",
+      "commands": [
+        "uv run --locked python scripts/datasets/generate_synthetic_smoke_data.py"
+      ]
+    },
+    {
+      "id": "mindlarge_impressions",
+      "status": "released",
+      "commands": [
+        "uv run --locked python scripts/datasets/prepare_mind_impressions.py --news-tsv /path/to/MINDlarge_train/news.tsv --behaviors-tsv /path/to/MINDlarge_train/behaviors.tsv --output-path data/mindlarge/train_impressions.jsonl --overwrite",
+        "uv run --locked python scripts/datasets/prepare_mind_impressions.py --news-tsv /path/to/MINDlarge_dev/news.tsv --behaviors-tsv /path/to/MINDlarge_dev/behaviors.tsv --output-path data/mindlarge/dev_impressions.jsonl --overwrite"
+      ]
+    },
+    {
+      "id": "mindlarge_cap2",
+      "status": "reconstructed_unverified",
+      "commands": [
+        "uv run --locked python scripts/datasets/build_mindlarge_final_selection.py --input-path data/mindlarge/train_impressions.jsonl --output-dir data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2 --train-size 8000 --val-size 500 --test-size 0 --seed 42 --max-candidates 15 --treated-strategy random --max-treated-per-candidate 2 --avoid-val-train-treated-overlap",
+        "uv run --locked python scripts/datasets/build_mindlarge_final_selection.py --input-path data/mindlarge/train_impressions.jsonl --test-input-path data/mindlarge/dev_impressions.jsonl --output-dir data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2 --train-size 0 --val-size 0 --test-size 1000 --seed 42 --max-candidates 15 --treated-strategy random --max-treated-per-candidate 2 --exclude-test-treated-texts-from-parquet data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/train.parquet --exclude-test-treated-texts-from-parquet data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/validation.parquet --exclude-test-treated-text-scope all --exclude-test-impression-on-text-overlap"
+      ],
+      "integrity_note": "This command sequence was reconstructed from the retained scripts and split metadata but has not reproduced the historical parquet hashes from the original archives. The SHA256 values of the original MIND archives were not recorded."
+    },
+    {
+      "id": "scirepeval_download",
+      "status": "derived_conversion_unavailable",
+      "commands": [
+        "uv run --locked python scripts/download_scirepeval_search.py --meta-splits train validation evaluation --label-splits test --export-jsonl"
+      ],
+      "blocker": "The paper-specific conversion from SciRepEval search records to constructed rewrite parquet is not present in v0.1.0. The released hashes can audit an existing conversion but cannot reconstruct it from scratch."
+    },
+    {
+      "id": "ebnerd_conversion",
+      "status": "blocked",
+      "commands": [],
+      "blocker": "The exact EB-NeRD-to-rewrite conversion recipe used by the reported evaluation is not present in v0.1.0."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "synthetic_rewrite_source",
+      "dataset_id": "synthetic",
+      "split": "source",
+      "path": "data/examples/synthetic_rewrite.jsonl",
+      "status": "distributed",
+      "sha256": "0c5a220c3f58525bcb0d8ba75f271591eac31bff6cee1db6b8e2678365b88467",
+      "bytes": 2977,
+      "recipe_id": "synthetic_smoke",
+      "required_for_full_reproduction": false
+    },
+    {
+      "id": "mindlarge_cap2_train",
+      "dataset_id": "mind",
+      "split": "train",
+      "path": "data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/train.parquet",
+      "status": "licensed_not_distributed",
+      "sha256": "f0eca92aac059acfc412af73718142cfe6ef34bf294ec93a17b15094b0f39ea8",
+      "bytes": 10484753,
+      "recipe_id": "mindlarge_cap2",
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "mindlarge_cap2_validation",
+      "dataset_id": "mind",
+      "split": "validation",
+      "path": "data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/validation.parquet",
+      "status": "licensed_not_distributed",
+      "sha256": "2f374383914f779726e9990a6496355e9ff961998a36be5de79c0594c1475f5a",
+      "bytes": 722656,
+      "recipe_id": "mindlarge_cap2",
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "mindlarge_cap2_test",
+      "dataset_id": "mind",
+      "split": "test",
+      "path": "data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/test.parquet",
+      "status": "licensed_not_distributed",
+      "sha256": "a9931c0370ea4889663e56e7e9beb700da43afcb9c1a9d743315a1caebc0f5a6",
+      "bytes": 658019,
+      "recipe_id": "mindlarge_cap2",
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "ebnerd_test1k",
+      "dataset_id": "ebnerd",
+      "split": "test",
+      "path": "data/rewrite_ebnerd_demo_test_1000_max26_unique_treated_cap2_seed43/test.parquet",
+      "status": "licensed_not_distributed",
+      "sha256": "312c7cdb65ed6ba7e1e54b24cefeac065c5fb9d437f3afb88d9efe2138e89a30",
+      "bytes": 627277,
+      "recipe_id": "ebnerd_conversion",
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "scirepeval_train",
+      "dataset_id": "scirepeval",
+      "split": "train",
+      "path": "data/scirepeval_7500_gpt5mini_train_academic_en_test/train.parquet",
+      "status": "derived_conversion_unavailable",
+      "sha256": "beff25d3c16ae3d232fa740dc5d84839b8b7ef09c8ade55dfa2156e49aa1bf1d",
+      "bytes": 79087886,
+      "recipe_id": "scirepeval_download",
+      "required_for_full_reproduction": false
+    },
+    {
+      "id": "scirepeval_evaluation",
+      "dataset_id": "scirepeval",
+      "split": "evaluation",
+      "path": "data/scirepeval_7500_gpt5mini_train_academic_en_test/evaluation.parquet",
+      "status": "derived_conversion_unavailable",
+      "sha256": "b744090f03557f8b27b9fc30fe26720764bbd3fa7776f95ad54c93c155c17f05",
+      "bytes": 4669611,
+      "recipe_id": "scirepeval_download",
+      "required_for_full_reproduction": true
+    }
+  ]
+}

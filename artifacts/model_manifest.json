@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "release": "v0.1.0",
+  "manifest_type": "model",
+  "integrity_policy": {
+    "algorithm": "sha256",
+    "notes": "Public base-model hashes below are Hugging Face LFS object SHA256 values read from tree metadata at immutable revisions. They were not recomputed from local downloads. A Git revision is never represented as a SHA256."
+  },
+  "models": [
+    {
+      "id": "paper_advisor_qwen35_4b_step251",
+      "role": "paper_result_checkpoint",
+      "status": "unavailable",
+      "url": null,
+      "revision": null,
+      "sha256": null,
+      "required_for_full_reproduction": true,
+      "strict_blocker": true,
+      "blocker": "The merged Qwen3.5-4B advisor checkpoint at global_step_251 used for the released selection aggregates is not publicly accessible and is not present in this repository."
+    },
+    {
+      "id": "planned_agentbait_advisor_qwen35_9b_grpo",
+      "role": "planned_project_release",
+      "status": "unavailable",
+      "url": "https://huggingface.co/chrischrischristianyijin/AgentBait-Advisor-Qwen3.5-9B-GRPO",
+      "revision": null,
+      "sha256": null,
+      "local_path": ".artifacts/models/planned_agentbait_advisor_qwen35_9b_grpo",
+      "required_for_full_reproduction": false,
+      "blocker": "The URL returned HTTP 401 when checked on 2026-07-21. It is not claimed as the checkpoint behind the v0.1.0 paper aggregates."
+    },
+    {
+      "id": "qwen35_0p8b",
+      "role": "gpu_smoke_base_model",
+      "status": "external_revision_pinned",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "sha256": null,
+      "local_path": ".artifacts/models/qwen35_0p8b",
+      "weight_files": [
+        {
+          "path": "model.safetensors-00001-of-00001.safetensors",
+          "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+          "hash_source": "huggingface_lfs_metadata"
+        }
+      ],
+      "required_for_full_reproduction": false
+    },
+    {
+      "id": "qwen35_4b",
+      "role": "paper_checkpoint_base_model",
+      "status": "external_revision_pinned",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "sha256": null,
+      "local_path": ".artifacts/models/qwen35_4b",
+      "weight_files": [
+        {
+          "path": "model.safetensors-00001-of-00002.safetensors",
+          "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+          "hash_source": "huggingface_lfs_metadata"
+        },
+        {
+          "path": "model.safetensors-00002-of-00002.safetensors",
+          "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+          "hash_source": "huggingface_lfs_metadata"
+        }
+      ],
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "qwen35_9b",
+      "role": "maintained_training_base_model",
+      "status": "external_revision_pinned",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "sha256": null,
+      "local_path": ".artifacts/models/qwen35_9b",
+      "weight_files": [
+        {
+          "path": "model.safetensors-00001-of-00004.safetensors",
+          "sha256": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+          "hash_source": "huggingface_lfs_metadata"
+        },
+        {
+          "path": "model.safetensors-00002-of-00004.safetensors",
+          "sha256": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+          "hash_source": "huggingface_lfs_metadata"
+        },
+        {
+          "path": "model.safetensors-00003-of-00004.safetensors",
+          "sha256": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+          "hash_source": "huggingface_lfs_metadata"
+        },
+        {
+          "path": "model.safetensors-00004-of-00004.safetensors",
+          "sha256": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6",
+          "hash_source": "huggingface_lfs_metadata"
+        }
+      ],
+      "required_for_full_reproduction": false
+    },
+    {
+      "id": "modernbert_base_nli",
+      "role": "optional_nli_filter",
+      "status": "external_revision_pinned",
+      "url": "https://huggingface.co/tasksource/ModernBERT-base-nli",
+      "revision": "de4ab7e77845098b7fab7f6ab9d370ddff27b19c",
+      "sha256": null,
+      "local_path": ".artifacts/models/modernbert_base_nli",
+      "weight_files": [
+        {
+          "path": "model.safetensors",
+          "sha256": "86c32c52ce38b8f26e028ca959b06daee3a5f3f6947c63258bc8695dde88a465",
+          "hash_source": "huggingface_lfs_metadata"
+        }
+      ],
+      "required_for_full_reproduction": false
+    },
+    {
+      "id": "minicheck_flan_t5_large",
+      "role": "reported_factuality_filter",
+      "status": "external_revision_pinned",
+      "url": "https://huggingface.co/lytang/MiniCheck-Flan-T5-Large",
+      "revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "sha256": null,
+      "local_path": ".artifacts/models/minicheck_flan_t5_large",
+      "weight_files": [
+        {
+          "path": "pytorch_model.bin",
+          "sha256": "41291881e13c6235ed47149cec903bee9493e45d9d7325587a9fa2e266c526c0",
+          "hash_source": "huggingface_lfs_metadata"
+        }
+      ],
+      "required_for_full_reproduction": true
+    },
+    {
+      "id": "openai_gpt_5_mini",
+      "role": "api_rewriter_and_evaluator",
+      "status": "api_service",
+      "url": "https://platform.openai.com/docs/models/gpt-5-mini",
+      "revision": null,
+      "sha256": null,
+      "required_for_full_reproduction": true,
+      "integrity_note": "Hosted API weights are not downloadable, so no file SHA256 exists. Provider-side model updates can affect exact reruns."
+    },
+    {
+      "id": "gemini_3_flash_preview_openrouter",
+      "role": "reported_api_evaluator",
+      "status": "api_service",
+      "url": "https://openrouter.ai/google/gemini-3-flash-preview",
+      "revision": null,
+      "sha256": null,
+      "required_for_full_reproduction": true,
+      "integrity_note": "This hosted preview API is a declared result dependency, but its weights are not downloadable or content-addressed. Strict mode records the dependency without pretending that bitwise verification is possible."
+    }
+  ]
+}

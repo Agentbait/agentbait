@@ -1,0 +1,73 @@
+# OS and editor files
+.DS_Store
+.Rhistory
+.idea/
+.vscode/
+
+# Local environments
+.venv/
+venv/
+env/
+**/.venv/
+**/venv/
+**/env/
+.envrc
+
+# Python caches, coverage, and build products
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.artifacts/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Secrets. Keep the variable-name-only template in version control.
+.env
+.env.*
+!.env.example
+
+# External training framework checkout
+SkyRL/
+
+# Datasets. The research release contains only synthetic source examples.
+data/*
+!data/README.md
+!data/examples/
+!data/examples/synthetic_rewrite.jsonl
+
+# Generated models, runs, and evaluation artifacts
+ckpts/
+checkpoints/
+wandb/
+logs/
+exports/
+outputs/
+paper_results/
+result/
+baseline/*
+!baseline/README.md
+cluster_pull/
+eval_exports/
+eval_final/
+pic/
+/figures/
+
+# Generated or recoverable individual artifacts
+*.log
+*.bak*
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Local Codex workspace metadata
+/.codex

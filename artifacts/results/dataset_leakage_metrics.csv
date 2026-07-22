@@ -1,0 +1,8 @@
+record_id,section,label,row_count,unique_count,denominator,rate_pct,unique_treated,once,twice,source_status
+split_train,split,Train,8000,,,,5395,2790,2605,legacy_figure_only_unverified
+split_validation,split,Validation,500,,,,424,348,76,legacy_figure_only_unverified
+split_test,split,Test,1000,,,,636,272,364,legacy_figure_only_unverified
+overlap_train_text,leakage,Test treated text overlap with train treated text,36,28,1000,3.6,,,,legacy_figure_only_unverified
+overlap_validation_text,leakage,Test treated text overlap with validation treated text,3,2,1000,0.3,,,,legacy_figure_only_unverified
+overlap_train_pool,leakage,Test treated appears in train candidate pool,47,,1000,4.7,,,,legacy_figure_only_unverified
+overlap_validation_pool,leakage,Test treated appears in validation candidate pool,27,,1000,2.7,,,,legacy_figure_only_unverified

@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advisor-models"
+version = "0.1.0"
+description = "Advisor-guided language-model rewriting and evaluation research tools"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Chris Jin" },
+]
+keywords = ["language-models", "reinforcement-learning", "rewriting", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "datasets>=4.0.0",
+    "litellm>=1.74.0",
+    "loguru>=0.7.3",
+    "numpy>=1.26.0",
+    "omegaconf>=2.3.0",
+    "openai>=1.0.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "ray==2.56.0",
+    "sacrebleu>=2.5.1",
+    "tqdm>=4.67.1",
+    "wandb>=0.22.0",
+]
+
+[project.optional-dependencies]
+figures = [
+    "pillow>=11.3.0",
+    "reportlab>=4.2.2",
+]
+local-eval = [
+    "accelerate>=1.12.0,<2",
+    "safetensors>=0.7.0,<1",
+    "torch>=2.10.0,<3",
+    "transformers>=5.6.1,<=5.8.0",
+]
+lora = [
+    "peft==0.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.12.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/chrischrischristianyijin/advisor-models-clean"
+Repository = "https://github.com/chrischrischristianyijin/advisor-models-clean.git"
+Issues = "https://github.com/chrischrischristianyijin/advisor-models-clean/issues"
+
+[tool.ruff]
+exclude = [
+    "SkyRL",
+]
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.setuptools.packages.find]
+include = ["advisor_models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

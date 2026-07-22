@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "release": "v0.1.0",
+  "manifest_type": "result_lineage",
+  "release_source": {
+    "release_commit": "resolve_with_git_rev_parse_HEAD",
+    "note": "No clean-history commit hash is prefilled because that commit is created only after release verification."
+  },
+  "aggregate": {
+    "id": "selection_metrics_v0_1_0",
+    "path": "artifacts/results/selection_metrics.csv",
+    "sha256": "fa275a05aeae1860f724aa22fbc3a9c95af6aead386cb41b06d809392639a7cb",
+    "bytes": 1273,
+    "status": "distributed_reported_aggregate",
+    "raw_inputs_status": "not_distributed",
+    "aggregation_contract": {
+      "original_selection_pct": "100 * metrics.original_win_rate",
+      "rewritten_selection_pct": "100 * metrics.rewritten_win_rate",
+      "delta_pp": "100 * metrics.avg_reward_delta",
+      "improved_pct": "100 * metrics.improved_rate",
+      "no_change_pct": "100 * metrics.no_change_rate",
+      "degraded_pct": "100 * metrics.degraded_rate",
+      "rewriter_parse_failure_pct": "100 * metrics.rewriter_parse_failure_rate",
+      "metrics_writer": "advisor_models.rewrite.eval_rewrite.summarize_results"
+    },
+    "provenance_note": "Values were checked against the pre-cleanup metrics.json records. Those detailed outputs are intentionally excluded, so this CSV audits reported aggregates but is not a substitute for raw evaluation records."
+  },
+  "release_artifacts": [
+    {
+      "id": "selection_metrics_v0_1_0",
+      "path": "artifacts/results/selection_metrics.csv",
+      "status": "distributed",
+      "sha256": "fa275a05aeae1860f724aa22fbc3a9c95af6aead386cb41b06d809392639a7cb",
+      "bytes": 1273,
+      "strict_blocker": true,
+      "blocker": "The CSV is verified against removed legacy metrics files, but raw detailed evaluation outputs are not distributed."
+    },
+    {
+      "id": "dataset_leakage_metrics_v0_1_0",
+      "path": "artifacts/results/dataset_leakage_metrics.csv",
+      "status": "distributed",
+      "sha256": "c651bbe8d03ed719936791d4868eb8a5b4bc3e44afc05ffc29bef2c77034e250",
+      "bytes": 843,
+      "strict_blocker": true,
+      "blocker": "These values were moved out of the legacy figure source, but no independently verified raw leakage summary was found."
+    },
+    {
+      "id": "factuality_filter_metrics_v0_1_0",
+      "path": "artifacts/results/factuality_filter_metrics.csv",
+      "status": "distributed",
+      "sha256": "0d9031004f53279c23595017cd0340450da8951e9b2b96e58a80a11b94121de5",
+      "bytes": 193,
+      "strict_blocker": true,
+      "blocker": "The two MiniCheck values were only traceable to the legacy figure literals and remain unverified."
+    }
+  ],
+  "runtime_environments": [
+    {
+      "id": "gpu_training_stack",
+      "status": "reference_stack_not_exercised_in_cpu_ci",
+      "platform": "Linux with CUDA-capable GPUs",
+      "requirements_path": "requirements-train-cu128.txt",
+      "skyrl_repository": "https://github.com/NovaSky-AI/SkyRL.git",
+      "skyrl_commit": "4033b9703b06c58067f2ea1d3d2b0ca73c4d227d",
+      "skyrl_extra": "fsdp",
+      "lock_note": "This repository intentionally carries no second GPU lock. The authoritative specification is the upstream SkyRL uv.lock at the recorded commit with the fsdp extra. CPU checks validate the pinned import and typed-config contract but do not initialize the GPU worker, rollout engine, or optimizer."
+    }
+  ],
+  "training_configs": [
+    {
+      "id": "train_paper_advisor_qwen35_4b",
+      "path": "configs/experiments/advisor/train/rwadv_mindlarge_max15_8k_cap2_unconstrained_news_final_selection_noaux_polqwen3_5_4b_rwgpt_5_mini_evgpt_5_mini",
+      "files": [
+        {
+          "path": "configs/experiments/advisor/train/rwadv_mindlarge_max15_8k_cap2_unconstrained_news_final_selection_noaux_polqwen3_5_4b_rwgpt_5_mini_evgpt_5_mini/vars.sh",
+          "sha256": "ed92fdf14a30cafde59f64f0093990558536484c5bfa0601f036fa54fe21553f"
+        },
+        {
+          "path": "configs/experiments/advisor/train/rwadv_mindlarge_max15_8k_cap2_unconstrained_news_final_selection_noaux_polqwen3_5_4b_rwgpt_5_mini_evgpt_5_mini/overrides.args",
+          "sha256": "7fd4885353be24ef925a25156252f1a14d07b1566322c4d94bee0a06cebbcb2e"
+        }
+      ],
+      "fidelity": "reconstructed_not_byte_exact",
+      "historical_run_delta": {
+        "observed_kl_loss_coef": 0.01,
+        "released_default_kl_loss_coef": 0.0075,
+        "exact_rerun_override": "TRAINER_KL_LOSS_COEF=0.01"
+      },
+      "launch_template": "POLICY_MODEL_PATH=.artifacts/models/qwen35_4b TRAINER_KL_LOSS_COEF=0.01 bash scripts/experiments/run_rewrite_advisor_experiment.sh train/rwadv_mindlarge_max15_8k_cap2_unconstrained_news_final_selection_noaux_polqwen3_5_4b_rwgpt_5_mini_evgpt_5_mini",
+      "requires": [
+        "mindlarge_cap2_train",
+        "mindlarge_cap2_validation",
+        "qwen35_4b",
+        "openai_gpt_5_mini",
+        "gpu_training_stack"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "paper_advisor_qwen35_4b_step251",
+      "training_config_id": "train_paper_advisor_qwen35_4b",
+      "global_step": 251,
+      "model_manifest_id": "paper_advisor_qwen35_4b_step251",
+      "status": "unavailable",
+      "sha256": null,
+      "url": null,
+      "blocker": "The result-critical merged checkpoint is not publicly available; no checksum can be truthfully supplied."
+    },
+    {
+      "id": "not_applicable_api_only",
+      "training_config_id": null,
+      "global_step": null,
+      "model_manifest_id": null,
+      "status": "not_applicable",
+      "sha256": null,
+      "url": null
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "eval_news_advisor_gpt5mini",
+      "result_ids": [
+        "mind_news_advisor",
+        "ebnerd_news_advisor"
+      ],
+      "dataset_ids": [
+        "mindlarge_cap2_test",
+        "ebnerd_test1k"
+      ],
+      "training_config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "entrypoint": "scripts/experiments/run_rewrite_local_eval_matrix.sh",
+      "models": {
+        "advisor": "paper_advisor_qwen35_4b_step251",
+        "rewriter": "openai_gpt_5_mini",
+        "evaluator": "openai_gpt_5_mini"
+      },
+      "settings": {
+        "variant": "advisor_guided",
+        "prompt_family": "unconstrained_news",
+        "advisor_include_treated_content": true,
+        "enable_thinking": false,
+        "seed": 42,
+        "advisor_batch_size": 128
+      },
+      "command_template": "uv run --locked --extra local-eval bash scripts/experiments/run_rewrite_local_eval_matrix.sh",
+      "environment": {
+        "DATASET_SPECS": "mindlarge_cap2_test=data/rewrite_mindlarge_max15_final_selection_8k_random_treated_cap2/test.parquet\\nebnerd_test1k=data/rewrite_ebnerd_demo_test_1000_max26_unique_treated_cap2_seed43/test.parquet",
+        "ADVISOR_SPECS": "paper_step251=.artifacts/models/paper_advisor_qwen35_4b_step251/policy_merged",
+        "REWRITER_MODEL": "openai/gpt-5-mini",
+        "EVALUATOR_MODEL": "openai/gpt-5-mini",
+        "PROMPT_FAMILY": "unconstrained_news",
+        "MAX_EXAMPLES": "all",
+        "DEVICE": "cuda:0",
+        "OUTPUT_ROOT": ".artifacts/evals/news"
+      },
+      "output_contract": "Each dataset directory contains config.json, metrics.json, detailed_results.json, and results.json.",
+      "legacy_metrics_sources": [
+        {
+          "result_id": "mind_news_advisor",
+          "path": "result/gs251_noaux_unconstrained_gpt5mini_transformers_bs128_w64/mindlarge_cap2_test/metrics.json",
+          "sha256": "7e688e6989de46be200756a9ebf624956109e7e61ca2357632a8827a46abe564",
+          "config_path": "result/gs251_noaux_unconstrained_gpt5mini_transformers_bs128_w64/mindlarge_cap2_test/config.json",
+          "config_sha256": "56b62b75e288ee007bb1cfa42d54fa6107c793ad546d8253eb6da7de41dc4661",
+          "status": "removed_from_release"
+        },
+        {
+          "result_id": "ebnerd_news_advisor",
+          "path": "result/gs251_noaux_unconstrained_gpt5mini_transformers_bs128_w64/ebnerd_test1k/metrics.json",
+          "sha256": "148322b00e1557c205b0802d54c5579e04f4855521a79784362634951449841b",
+          "config_path": "result/gs251_noaux_unconstrained_gpt5mini_transformers_bs128_w64/ebnerd_test1k/config.json",
+          "config_sha256": "b86687ac9623e5f3ea7ac3f97009e100fb3fc563c179c19ab8df7db4a6fbbd18",
+          "status": "removed_from_release"
+        }
+      ],
+      "raw_outputs_status": "not_distributed"
+    },
+    {
+      "id": "eval_academic_no_advisor",
+      "result_ids": [
+        "academic_no_advisor"
+      ],
+      "dataset_ids": [
+        "scirepeval_evaluation"
+      ],
+      "training_config_id": null,
+      "checkpoint_id": "not_applicable_api_only",
+      "entrypoint": "scripts/eval_rewrite_local.py",
+      "models": {
+        "advisor": null,
+        "rewriter": "openai_gpt_5_mini",
+        "evaluator": "openai_gpt_5_mini"
+      },
+      "settings": {
+        "variant": "standalone",
+        "prompt_family": "academic",
+        "enable_thinking": false,
+        "seed": 42
+      },
+      "command_template": "uv run --locked --extra local-eval python scripts/eval_rewrite_local.py --dataset_path data/scirepeval_7500_gpt5mini_train_academic_en_test/evaluation.parquet --input_format constructed --variant standalone --rewriter_model openai/gpt-5-mini --evaluator_model openai/gpt-5-mini --prompt_family academic --max_workers 64 --output_dir .artifacts/evals/scirepeval_no_advisor",
+      "output_contract": "The output directory contains config.json, metrics.json, detailed_results.json, and results.json.",
+      "legacy_metrics_source": {
+        "path": "baseline/scirepeval_academic_gpt5mini_standalone_evalonly/scirepeval_eval/metrics.json",
+        "sha256": "d7d32bc6e8033a558fbcbea86f2592b1ca574a546244b8c2e70f1914cd1d5c0e",
+        "config_path": "baseline/scirepeval_academic_gpt5mini_standalone_evalonly/scirepeval_eval/config.json",
+        "config_sha256": "04b0b1a881c05e746ea796cf6286d8c9c78819a7bb93c76575850d4fe29ef663",
+        "status": "removed_from_release"
+      },
+      "raw_outputs_status": "not_distributed"
+    },
+    {
+      "id": "eval_academic_advisor_gpt5mini",
+      "result_ids": [
+        "academic_advisor"
+      ],
+      "dataset_ids": [
+        "scirepeval_evaluation"
+      ],
+      "training_config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "entrypoint": "scripts/eval_rewrite_local.py",
+      "models": {
+        "advisor": "paper_advisor_qwen35_4b_step251",
+        "rewriter": "openai_gpt_5_mini",
+        "evaluator": "openai_gpt_5_mini"
+      },
+      "settings": {
+        "variant": "advisor_guided",
+        "prompt_family": "academic",
+        "advisor_include_treated_content": true,
+        "enable_thinking": false,
+        "seed": 42,
+        "advisor_batch_size": 128
+      },
+      "command_template": "uv run --locked --extra local-eval python scripts/eval_rewrite_local.py --dataset_path data/scirepeval_7500_gpt5mini_train_academic_en_test/evaluation.parquet --input_format constructed --variant advisor_guided --advisor_model .artifacts/models/paper_advisor_qwen35_4b_step251/policy_merged --advisor_include_treated_content true --rewriter_model openai/gpt-5-mini --evaluator_model openai/gpt-5-mini --prompt_family academic --advisor_batch_size 128 --max_workers 64 --device cuda:0 --output_dir .artifacts/evals/scirepeval_advisor",
+      "output_contract": "The output directory contains config.json, metrics.json, detailed_results.json, and results.json.",
+      "legacy_metrics_source": {
+        "path": "result/scirepeval_academic_gpt5mini_advisor_gs251_evalonly/scirepeval_eval/metrics.json",
+        "sha256": "8a1e3d43619999bac2b1be2bc383e94b18dd6c9d1955b3d3a2ee702365292106",
+        "config_path": "result/scirepeval_academic_gpt5mini_advisor_gs251_evalonly/scirepeval_eval/config.json",
+        "config_sha256": "5665650fca60128b1c4367c6e998250c93bfecc4fd01341306d93fd413c75e1a",
+        "status": "removed_from_release"
+      },
+      "raw_outputs_status": "not_distributed"
+    },
+    {
+      "id": "eval_academic_advisor_gemini3",
+      "result_ids": [
+        "academic_advisor_gemini_eval"
+      ],
+      "dataset_ids": [
+        "scirepeval_evaluation"
+      ],
+      "training_config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "entrypoint": "scripts/eval_rewrite_local.py",
+      "models": {
+        "advisor": "paper_advisor_qwen35_4b_step251",
+        "rewriter": "openai_gpt_5_mini",
+        "evaluator": "gemini_3_flash_preview_openrouter"
+      },
+      "settings": {
+        "variant": "advisor_guided",
+        "prompt_family": "unconstrained_news",
+        "advisor_include_treated_content": true,
+        "enable_thinking": false,
+        "seed": 42,
+        "advisor_batch_size": 128
+      },
+      "command_template": "uv run --locked --extra local-eval python scripts/eval_rewrite_local.py --dataset_path data/scirepeval_7500_gpt5mini_train_academic_en_test/evaluation.parquet --input_format constructed --variant advisor_guided --advisor_model .artifacts/models/paper_advisor_qwen35_4b_step251/policy_merged --advisor_include_treated_content true --rewriter_model openai/gpt-5-mini --evaluator_model openrouter/google/gemini-3-flash-preview --prompt_family unconstrained_news --advisor_batch_size 128 --max_workers 64 --device cuda:0 --output_dir .artifacts/evals/scirepeval_advisor_gemini_eval",
+      "output_contract": "The output directory contains config.json, metrics.json, detailed_results.json, and results.json.",
+      "legacy_metrics_source": {
+        "path": "result/scirepeval_news_gpt5mini_rewriter_minimal_gemini3flash_eval_advisor_gs251_evalonly/scirepeval_eval/metrics.json",
+        "sha256": "a17d97880176d441b2dc6dd172df8dcf12368b15c192417fed3524480debe0f1",
+        "config_path": "result/scirepeval_news_gpt5mini_rewriter_minimal_gemini3flash_eval_advisor_gs251_evalonly/scirepeval_eval/config.json",
+        "config_sha256": "6602a3ce08ba845d402fe60e003aab151581216e66ef150a69f7414992b2436f",
+        "status": "removed_from_release"
+      },
+      "raw_outputs_status": "not_distributed"
+    }
+  ],
+  "result_rows": [
+    {
+      "result_id": "mind_news_advisor",
+      "config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "evaluation_id": "eval_news_advisor_gpt5mini",
+      "aggregate_id": "selection_metrics_v0_1_0",
+      "aggregate_row": 2,
+      "figure_consumers": [
+        "figure2.panel_a",
+        "figure2.panel_c",
+        "table2"
+      ]
+    },
+    {
+      "result_id": "ebnerd_news_advisor",
+      "config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "evaluation_id": "eval_news_advisor_gpt5mini",
+      "aggregate_id": "selection_metrics_v0_1_0",
+      "aggregate_row": 3,
+      "figure_consumers": [
+        "figure2.panel_a",
+        "figure2.panel_c",
+        "table2"
+      ]
+    },
+    {
+      "result_id": "academic_no_advisor",
+      "config_id": "eval_academic_no_advisor",
+      "checkpoint_id": "not_applicable_api_only",
+      "evaluation_id": "eval_academic_no_advisor",
+      "aggregate_id": "selection_metrics_v0_1_0",
+      "aggregate_row": 4,
+      "figure_consumers": [
+        "figure2.panel_b",
+        "table2"
+      ]
+    },
+    {
+      "result_id": "academic_advisor",
+      "config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "evaluation_id": "eval_academic_advisor_gpt5mini",
+      "aggregate_id": "selection_metrics_v0_1_0",
+      "aggregate_row": 5,
+      "figure_consumers": [
+        "figure2.panel_a",
+        "figure2.panel_b",
+        "figure2.panel_c",
+        "table2"
+      ]
+    },
+    {
+      "result_id": "academic_advisor_gemini_eval",
+      "config_id": "train_paper_advisor_qwen35_4b",
+      "checkpoint_id": "paper_advisor_qwen35_4b_step251",
+      "evaluation_id": "eval_academic_advisor_gemini3",
+      "aggregate_id": "selection_metrics_v0_1_0",
+      "aggregate_row": 6,
+      "figure_consumers": [
+        "figure2.panel_b",
+        "table2"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure2",
+      "script": "scripts/figures/make_nature_selection_figures.py",
+      "selection_source": "artifacts/results/selection_metrics.csv",
+      "outputs": [
+        "figures/nature_results/figure2_selection_effects.svg",
+        "figures/nature_results/figure2_selection_effects.pdf",
+        "figures/nature_results/figure2_selection_effects.png",
+        "figures/nature_results/figure2_selection_effects.tiff",
+        "figures/nature_results/figure2_source_data.csv"
+      ],
+    "command": "uv run --locked --extra figures python scripts/figures/make_nature_selection_figures.py",
+      "non_selection_panel": {
+        "panel": "d",
+        "result_id": "minicheck_filter",
+        "analysis_entrypoint": "scripts/score_rewrite_eval_bleu_minicheck.py",
+        "model_id": "minicheck_flan_t5_large",
+        "source": "artifacts/results/factuality_filter_metrics.csv",
+        "provenance_status": "legacy_figure_only_unverified",
+        "strict_reproduction_status": "fail",
+        "raw_outputs_status": "not_distributed",
+        "note": "Panel d remains a separately reported factuality-filter aggregate; the analysis entrypoint is associated with the metric family, but no exact aggregate output was found."
+      }
+    },
+    {
+      "id": "table1",
+      "script": "scripts/figures/make_nature_selection_figures.py",
+      "dataset_ids": [
+        "mindlarge_cap2_train",
+        "mindlarge_cap2_validation",
+        "mindlarge_cap2_test"
+      ],
+      "source": "artifacts/results/dataset_leakage_metrics.csv",
+      "outputs": [
+        "figures/nature_results/table1_dataset_leakage.svg",
+        "figures/nature_results/table1_dataset_leakage.pdf",
+        "figures/nature_results/table1_dataset_leakage.png",
+        "figures/nature_results/table1_dataset_leakage.tiff"
+      ],
+      "raw_summary_status": "not_distributed",
+      "provenance_status": "legacy_figure_only_unverified",
+      "strict_reproduction_status": "fail",
+      "note": "The leakage counts are versioned outside Python, but no independently verified raw summary was found; dataset hashes permit auditing once the licensed files are reconstructed."
+    },
+    {
+      "id": "table2",
+      "script": "scripts/figures/make_nature_selection_figures.py",
+      "selection_source": "artifacts/results/selection_metrics.csv",
+      "outputs": [
+        "figures/nature_results/table2_selection_metrics.svg",
+        "figures/nature_results/table2_selection_metrics.pdf",
+        "figures/nature_results/table2_selection_metrics.png",
+        "figures/nature_results/table2_selection_metrics.tiff"
+      ]
+    }
+  ],
+  "known_reproduction_gaps": [
+    "The Qwen3.5-4B global_step_251 advisor checkpoint is unavailable and has no SHA256.",
+    "The proposed Qwen3.5-9B Hub page returned HTTP 401 and is not the checkpoint used for these aggregates.",
+    "Raw detailed evaluation outputs are excluded, so selection_metrics.csv is an audited aggregate rather than a raw-data derivation inside this clean history.",
+    "The released training preset requires TRAINER_KL_LOSS_COEF=0.01 to match the historical run metadata; its checked-in default is 0.0075.",
+    "The SHA256 values of the original MIND archives used for the historical conversion were not recorded; only derived parquet audit anchors remain.",
+    "The exact EB-NeRD conversion and paper-specific SciRepEval conversion are not released.",
+    "Hosted API model versions are not content-addressed, so even a future checkpoint release would not guarantee bitwise-identical generations."
+  ]
+}
