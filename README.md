@@ -133,20 +133,6 @@ SkyRL workers, run model rollouts, or perform an optimizer step.
 | API/local evaluation and aggregation | [`advisor_models/rewrite/eval_rewrite.py`](advisor_models/rewrite/eval_rewrite.py), [`scripts/eval_rewrite_local.py`](scripts/eval_rewrite_local.py) |
 | MIND-style preprocessing | [`scripts/datasets/prepare_mind_impressions.py`](scripts/datasets/prepare_mind_impressions.py), [`scripts/datasets/build_mindlarge_final_selection.py`](scripts/datasets/build_mindlarge_final_selection.py) |
 
-## What is included
-
-| Component | Public source status |
-|---|---|
-| Maintained advisor and standalone rewrite code | Available |
-| Synthetic fixture, unit tests, CPU smoke, and package build | Available |
-| API-backed and local Transformers evaluation interfaces | Available |
-| Pinned maintained SkyRL integration contract | Available |
-| Legacy reconstructed 4B audit preset | Included, but **not** the current paper's 9B configuration |
-| Exact historical Qwen3.5-9B paper checkpoint | Not included yet |
-| Licensed full datasets | Download from their original providers |
-| Complete raw current-paper outputs and table/figure lineage | Not included yet |
-| Hugging Face checkpoint release | Planned |
-
 Large datasets, checkpoints, model exports, API caches, W&B runs, and raw
 training outputs are intentionally excluded from Git.
 
