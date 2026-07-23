@@ -39,7 +39,7 @@ jobs:
       - name: Verify release artifact manifests
         run: uv run --locked python scripts/verify_artifact_manifest.py
 
-      - name: Generate release figures from aggregate source data
+      - name: Validate retained legacy aggregate visualization
         run: uv run --locked --extra figures python scripts/figures/make_nature_selection_figures.py
 
       - name: Check formatting

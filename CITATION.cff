@@ -1,10 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this repository."
-title: "Advisor Models"
+message: "If you use this software, please cite the AgentBait paper."
+title: "AgentBait: Content Rewriting for Agentic Choice"
 type: software
 authors:
   - family-names: "Jin"
-    given-names: "Chris"
+    given-names: "Tianyi"
+  - family-names: "Wang"
+    given-names: "Zirui"
+  - family-names: "Chan"
+    given-names: "David M."
 version: 0.1.0
+date-released: 2026-07-22
 license: Apache-2.0
-repository-code: "https://github.com/chrischrischristianyijin/advisor-models-clean"
+repository-code: "https://github.com/Agentbait/agentbait"
+url: "https://agentbait.github.io/"
+preferred-citation:
+  type: article
+  title: "You Won't Believe This Click: Content Rewriting for Agentic Choice"
+  authors:
+    - family-names: "Jin"
+      given-names: "Tianyi"
+    - family-names: "Wang"
+      given-names: "Zirui"
+    - family-names: "Chan"
+      given-names: "David M."
+  year: 2026
+  url: "https://agentbait.github.io/"

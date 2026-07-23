@@ -5,15 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "advisor-models"
 version = "0.1.0"
-description = "Advisor-guided language-model rewriting and evaluation research tools"
+description = "Maintained research implementation for AgentBait: content rewriting for agentic choice"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [
-    { name = "Chris Jin" },
+    { name = "Tianyi Jin" },
+    { name = "Zirui Wang" },
+    { name = "David M. Chan" },
 ]
-keywords = ["language-models", "reinforcement-learning", "rewriting", "evaluation"]
+keywords = ["agentic-choice", "language-models", "reinforcement-learning", "rewriting", "evaluation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
@@ -57,9 +59,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/chrischrischristianyijin/advisor-models-clean"
-Repository = "https://github.com/chrischrischristianyijin/advisor-models-clean.git"
-Issues = "https://github.com/chrischrischristianyijin/advisor-models-clean/issues"
+Homepage = "https://agentbait.github.io/"
+Repository = "https://github.com/Agentbait/agentbait.git"
+Issues = "https://github.com/Agentbait/agentbait/issues"
 
 [tool.ruff]
 exclude = [

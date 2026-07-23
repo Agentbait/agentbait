@@ -1,4 +1,4 @@
-# Reproducibility
+# Reproducibility and Artifact Status
 
 This document defines what release `v0.1.0` can verify from a clean clone and
 what remains blocked. After cloning the release, record the actual
@@ -7,6 +7,13 @@ clean-history commit with:
 ```bash
 git rev-parse HEAD
 ```
+
+> [!IMPORTANT]
+> This source release accompanies the current AgentBait paper, but its retained
+> 4B result CSVs and historical `paper_*` identifiers come from an earlier audit
+> snapshot. They are **not** the current manuscript's Qwen3.5-9B results or
+> figure/table lineage. The identifiers remain temporarily unchanged for
+> compatibility with the manifest tests. See [`artifacts/README.md`](artifacts/README.md).
 
 ## Reproduction status
 
@@ -17,9 +24,9 @@ git rev-parse HEAD
 | Training-input/environment-batch preflight through a real reward | Yes | Not needed | Reproducible; this is not trainer initialization |
 | Pinned SkyRL import, typed-config parse, and API contract | Yes | Exact SkyRL environment, no GPU | Checked by `scripts/check_skyrl_runtime.sh`; separate from base CI |
 | Policy-model initialization, rollout engine, PPO/GRPO optimizer step | No | GPU required | Configured, not exercised by the CPU smoke |
-| Re-render Figure 2a-c and Table 2 from the audited aggregate | Yes | Not needed | Reproducible from `selection_metrics.csv` |
-| Re-render Figure 2d | Yes | Not needed | Old plotted values can be redrawn, but their source aggregate is unverified |
-| Recompute reported selection aggregates from raw outputs | No | GPU and APIs required | Blocked: checkpoint and raw outputs are not public |
+| Render the retained legacy aggregate visualizations | Yes | Not needed | Reproducible from the versioned legacy CSVs; these are not current-paper figures |
+| Recompute the retained legacy aggregates from raw outputs | No | GPU and APIs required | Blocked: the legacy checkpoint and raw outputs are not public |
+| Reproduce current-paper Tables 2–6 and Figures 3–6 | No | GPU and APIs required | Blocked: exact 9B checkpoints, licensed datasets, raw outputs, and current lineage are not public |
 | Bitwise-identical API generations | No | APIs required | Not guaranteed: hosted models are not content-addressed |
 
 The CPU preflight exposed as `make training-smoke-cpu` is intentionally precise
@@ -82,7 +89,8 @@ uv run --locked python scripts/verify_artifact_manifest.py --strict
 ```
 
 Strict mode is expected to fail for the public `v0.1.0` source tree because the
-paper checkpoint and several provenance records are unavailable. It is an
+legacy checkpoint, current-paper artifacts, and several provenance records are
+unavailable. It is an
 artifact/provenance preflight, not a CI acceptance criterion for this
 source-only release. Hosted APIs are declared non-file dependencies: strict
 mode reports them as unverifiable but does not pretend that an API service has
@@ -246,8 +254,9 @@ three kinds of model dependency:
 
 The base-model weight hashes in the manifest are Hugging Face LFS object
 SHA256 values from tree metadata at the recorded immutable revision. They are
-not local recomputations. Download the two snapshots required by the paper
-lineage into their manifest locations using the immutable revisions:
+not local recomputations. Download the two snapshots referenced by the retained
+legacy audit lineage into their manifest locations using the immutable
+revisions:
 
 ```bash
 uvx --from huggingface-hub hf download Qwen/Qwen3.5-4B \
@@ -267,16 +276,18 @@ snapshot may contain tokenizer and configuration files beyond the weight files
 listed in the manifest; the listed SHA256 values are the release integrity
 gate.
 
-The result-critical artifact is
-`paper_advisor_qwen35_4b_step251`, a merged Qwen3.5-4B advisor checkpoint at
-`global_step_251`. It has no public URL and no SHA256. The proposed
+The legacy artifact identifier
+`paper_advisor_qwen35_4b_step251` refers to a merged Qwen3.5-4B advisor
+checkpoint at `global_step_251`. It has no public URL and no SHA256. Despite
+the historical identifier, it is not the current paper's Qwen3.5-9B
+checkpoint. The proposed
 `AgentBait-Advisor-Qwen3.5-9B-GRPO` page returned HTTP 401 when checked on
-2026-07-21, and it is **not** claimed to be the checkpoint behind the reported
-selection results.
+2026-07-21, and it is **not** claimed to be the checkpoint behind either the
+legacy aggregate or the current manuscript's reported selection results.
 
 ## Training configuration
 
-The closest maintained preset for the paper checkpoint is:
+The retained reconstructed preset for the legacy 4B checkpoint is:
 
 ```text
 configs/experiments/advisor/train/
@@ -284,7 +295,7 @@ rwadv_mindlarge_max15_8k_cap2_unconstrained_news_final_selection_noaux_
 polqwen3_5_4b_rwgpt_5_mini_evgpt_5_mini/
 ```
 
-The historical run metadata recorded KL coefficient `0.01`; the released
+The legacy run metadata recorded KL coefficient `0.01`; the released
 preset currently defaults to `0.0075`. Use the explicit override below when
 attempting to reconstruct that run:
 
@@ -303,18 +314,23 @@ GPU reference stack, CUDA GPUs, licensed MIND data, and the relevant API
 credential. The preset is a reconstruction, not a byte-exact archival copy of
 the historical resolved config.
 
-## Paper-result lineage
+## Legacy result-snapshot lineage
 
 [`artifacts/result_lineage.json`](artifacts/result_lineage.json) is the
-machine-readable mapping. Its five selection rows follow this chain:
+machine-readable mapping for the retained earlier snapshot. Its five selection
+rows follow this chain:
 
-| Result | Config | Checkpoint | Eval | Aggregate | Figure/table |
+| Result | Config | Checkpoint | Eval | Aggregate | Earlier-draft consumer label |
 |---|---|---|---|---|---|
 | `mind_news_advisor` | `train_paper_advisor_qwen35_4b` | `paper_advisor_qwen35_4b_step251` | `eval_news_advisor_gpt5mini` | CSV row 2 | Fig. 2a/2c, Table 2 |
 | `ebnerd_news_advisor` | same | same | `eval_news_advisor_gpt5mini` | CSV row 3 | Fig. 2a/2c, Table 2 |
 | `academic_no_advisor` | API-only eval config | not applicable | `eval_academic_no_advisor` | CSV row 4 | Fig. 2b, Table 2 |
 | `academic_advisor` | `train_paper_advisor_qwen35_4b` | `paper_advisor_qwen35_4b_step251` | `eval_academic_advisor_gpt5mini` | CSV row 5 | Fig. 2a/2b/2c, Table 2 |
 | `academic_advisor_gemini_eval` | same | same | `eval_academic_advisor_gemini3` | CSV row 6 | Fig. 2b, Table 2 |
+
+These consumer labels belong to an earlier manuscript snapshot. In the current
+paper, Figure 2 is the method diagram and Table 2 is the full cross-agent main
+result; neither is regenerated by these five rows.
 
 The exact portable command templates, model roles, dataset IDs, prompt family,
 seed, and output contract are stored with each evaluation entry. In
@@ -335,7 +351,7 @@ degraded_pct                 = 100 * degraded_rate
 rewriter_parse_failure_pct   = 100 * rewriter_parse_failure_rate
 ```
 
-The CSV is an audited reported aggregate. Because the raw
+The CSV is a retained legacy reported aggregate. Because the raw
 `detailed_results.json` files are not distributed, it cannot independently
 prove or recompute the metrics.
 
@@ -349,13 +365,15 @@ uv run --locked --extra figures python scripts/figures/make_nature_selection_fig
 ```
 
 `scripts/figures/make_nature_selection_figures.py` validates the result IDs,
-deltas, and outcome totals before drawing. Figure 2 panels a-c and Table 2 read
-`artifacts/results/selection_metrics.csv`; Table 1 reads
-`artifacts/results/dataset_leakage_metrics.csv`; and Figure 2d reads
-`artifacts/results/factuality_filter_metrics.csv`. The generated
+deltas, and outcome totals before drawing an earlier-draft visualization.
+Its historical Figure 2/Table 2 labels read
+`artifacts/results/selection_metrics.csv`; the historical Table 1 reads
+`artifacts/results/dataset_leakage_metrics.csv`; and the historical Figure 2d
+reads `artifacts/results/factuality_filter_metrics.csv`. The generated
 `figure2_source_data.csv` records the originating `result_id` for each plotted
 value. Research values are therefore versioned outside the Python drawing
-code.
+code, but these outputs must not be presented as figures or tables from the
+current manuscript.
 
 Figure 2d is a separately reported MiniCheck aggregate (`32.10%` base positive
 reward and `8.85%` after filtering) associated with the
@@ -366,30 +384,34 @@ versioned rows carry the same provenance warning because no independent raw
 leakage summary was found. The MIND hashes provide an audit anchor once the
 licensed files are reconstructed.
 
-Figure 2a-c and Table 2 can be redrawn from an audited, versioned aggregate;
-that is not the same as recomputing the aggregate from raw evaluation outputs.
-Figure 2d can only redraw the two retained legacy values, whose originating
-aggregate remains unverified. Generated files under `figures/` are ignored by
-Git and are not release artifacts. Font availability, renderer versions, and
-PDF metadata can change output bytes, so the generated PDF is not promised to
-be bitwise identical across machines.
+The earlier-draft panels can be redrawn from a versioned aggregate; that is not
+the same as recomputing the aggregate from raw evaluation outputs. The retained
+MiniCheck panel can only redraw two legacy values whose originating aggregate
+remains unverified. Generated files under `figures/` are ignored by Git and are
+not release artifacts. Font availability, renderer versions, and PDF metadata
+can change output bytes, so the generated PDF is not promised to be bitwise
+identical across machines.
 
 ## What must change before claiming full paper reproduction
 
 Do not label this release fully reproducible until all of the following are
 available and strict verification passes:
 
-1. Publish the exact merged Qwen3.5-4B `global_step_251` checkpoint with a
-   stable URL, license, byte count, and SHA256.
-2. Release the resolved historical training config or explain and version the
-   `0.01` versus `0.0075` KL difference.
-3. Recover and record the exact source-archive hashes used for the historical
-   MIND conversion.
-4. Release license-compliant EB-NeRD and SciRepEval conversion recipes.
-5. Publish sanitized raw evaluation outputs or a deterministic aggregation
-   bundle that regenerates `selection_metrics.csv`.
-6. Record API dates/versions and accept that hosted-model reruns may still not
+1. Publish the exact Qwen3.5-9B unconstrained and source-support checkpoints
+   with stable URLs, licenses, byte counts, and SHA256 values.
+2. Release resolved 9B advisor and standalone configurations for the 250-step
+   selection runs and 500-step source-support runs.
+3. Recover the exact MIND `K=10` document-cap construction, test treated cap
+   `R=1`, normalization rules, seeds, tie-breaks, source hashes, and zero-
+   overlap invariant reports.
+4. Release license-compliant EB-NeRD, SciRepEval, and translation construction
+   recipes plus immutable manifests.
+5. Publish sanitized current-paper per-example outputs and deterministic
+   aggregation bundles for every reported table and figure.
+6. Replace the legacy mapping with a current
+   claim → config → checkpoint → eval → aggregate → figure/table lineage.
+7. Record API dates/versions and accept that hosted-model reruns may still not
    be bitwise identical.
-7. Run the GPU training/evaluation path from a clean clone and archive the
+8. Run the GPU training/evaluation path from a clean clone and archive the
    resulting logs, resolved config, checkpoint manifest, evaluation outputs,
    and figure source data.
